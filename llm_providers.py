@@ -42,7 +42,11 @@ def run_gemini(message):
 
 def run_ollama(messages):
     model = config['ollama']["model"]
-    response = ollama.chat(model=model, messages=messages)
+    response = ollama.chat(model=model, messages=messages, options={
+        "temperature": config['ollama'].get("temperature", 0.7),
+        "max_tokens": config['ollama'].get("max_tokens", 200),
+        "top_p": config['ollama'].get("top_p", 0.9)
+    })
     return response["message"]["content"].strip()
 
 

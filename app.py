@@ -6,7 +6,7 @@ from llm_providers import run_llm
 
 st.set_page_config(page_title="My first AI Chat assistant", page_icon="🤖")
 st.title("🤖My first AI Chat assistant")
-
+options =  st.selectbox("Select model", ["openai:gpt-4o", "gemini:gemini-2.5-flash", "ollama:llama3"])
 
 
 
